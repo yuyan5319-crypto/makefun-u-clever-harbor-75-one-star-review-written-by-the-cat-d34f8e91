@@ -4,22 +4,21 @@
 [![rank](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/yuyan5319-crypto/makefun-u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/rank.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 [![reward](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/yuyan5319-crypto/makefun-u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/reward.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91?utm_source=github&utm_medium=readme&utm_campaign=u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 
-**The review (122 characters, 24 words):**
+A house cat leaves one star for its owner's work-from-home setup. 122 characters, 24 words:
 
 > One star. He took my sunny chair for a standing desk, then blamed me when his own butt typed 'asdf' mid-call. I want rent.
 
-## Why this review
+## How the joke works
 
-- **One incident, one reversal, one punchline.** The human takes the cat's sunny chair for a standing desk, then blames the cat when his own backside types gibberish during a video call. The joke turns on the blame landing on the wrong animal — the cat never touched the keyboard.
-- **Unmistakably feline.** The grievance is a cat's grievance: a sunny chair, a keyboard, being blamed for a mess it did not make. No stated emotion — the comedy is in the situation, and the closing line ("I want rent") has the cat charging for its own chair as if the human were squatting in it.
-- **Concrete home-office detail.** Sunny chair, standing desk, keyboard, mid-call: the grievance feels lived in, not generic.
-- **Every word earns its place.** 24 words, 122 characters — inside the roughly-20-words brief and the 1–130 character gate, with a sharp opening ("One star.") and a closing line that lands the joke.
+The review is a single incident that escalates into a reversal. First the theft: the human takes the sunniest chair in the house for a standing desk. Then the frame-up: mid-call, his own backside types gibberish into the keyboard, and the cat gets blamed for a typo it never typed. Then the flip: instead of asking for an apology, the cat invoices the human — the chair was its property all along, and the rent is due.
 
-## How it works
+Nothing in it is a stated feeling. The humour comes from the situation and from who gets blamed: the animal that never touched the keyboard is the one answering for the typo. The home-office furniture does the scene-setting — sunny chair, standing desk, keyboard, a call in progress — so the complaint reads as something that actually happened in that room, not a generic grumble.
 
-`main.ts` writes the review to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when run locally). It checks the 1–130 character gate itself before writing, and fails loudly if the review ever drifts outside it. No network, no secrets, no dependencies — just the text.
+It opens with the verdict ("One star.") and closes with the cat getting the last word ("I want rent."). At 24 words and 122 characters it sits inside the brief's roughly-twenty-words shape and comfortably inside the gate's 1–130 characters.
 
-Run it locally:
+## Running it
+
+`main.ts` writes the review to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set. Before writing it checks the review against the 1–130 character gate itself, and after writing it reads the file back to confirm the bytes on disk match the review exactly. A run prints a one-line confirmation with the character and word counts, so the gate numbers are visible at a glance. There are no dependencies, no network calls and no secrets — the program is just the text plus its own checks.
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

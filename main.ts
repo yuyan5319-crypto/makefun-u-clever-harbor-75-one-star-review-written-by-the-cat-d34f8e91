@@ -1,52 +1,59 @@
-// One-Star Review, Written by the Cat — entry program.
+// A house cat files its complaint about the home office.
 //
-// The task: write one short one-star review, in the voice of a house cat,
-// of its owner's work-from-home setup, to /output/entry.txt. The gate
-// requires UTF-8 text of 1 to 130 characters, not only white space.
+// The bounty asks for a single one-star review, about twenty words long,
+// written as the cat would write it, aimed at its owner's work-from-home
+// setup. This program has one job: place that review in /output/entry.txt
+// (or in $MAKEFUN_OUTPUT_DIR/entry.txt on a local run) and refuse to
+// write anything the bounty gate would throw out — the file must hold
+// between 1 and 130 characters of real text.
 //
-// The review (122 characters, 24 words) is one incident with a reversal:
-// the human takes the cat's sunny chair for a standing desk, then blames
-// the cat when his own backside types gibberish on a video call. The joke
-// turns on the blame landing on the wrong animal — the cat did not touch
-// the keyboard at all — and the closing line has the cat charging rent,
-// as if the sunny chair were property the human is squatting in. Concrete
-// home-office detail (sunny chair, standing desk, mid-call keyboard)
-// keeps the grievance lived-in, and "I want rent" gives the cat the last
-// word instead of a stated emotion.
+// How the joke works, beat by beat: the human confiscates the sunniest
+// chair in the house to make room for a standing desk; later, halfway
+// through a video call, his own backside hammers nonsense into the
+// keyboard; the cat gets blamed for a typo it never typed. The last line
+// flips who owes whom — the cat is not asking for an apology, it is
+// invoicing the human for the chair, and the only currency it accepts
+// is rent.
 //
-// The program checks the gate itself before writing: if the review ever
-// drifts outside 1–130 characters, it fails loudly instead of shipping
-// an invalid entry. After writing it reads the file back and verifies the
-// bytes on disk are exactly the review, so a partial write fails here
-// instead of at the gate.
-//
-// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// The gate's bounds, from RULES.txt: 1 to 130 characters, not only white space.
-const MIN_CHARS = 1;
-const MAX_CHARS = 130;
-
-const REVIEW =
+const REVIEW_TEXT =
   "One star. He took my sunny chair for a standing desk, then blamed me " +
   "when his own butt typed 'asdf' mid-call. I want rent.";
 
-const chars = [...REVIEW].length;
-if (chars < MIN_CHARS || chars > MAX_CHARS || REVIEW.trim().length === 0) {
-  throw new Error(
-    `review is ${chars} characters; the gate needs ${MIN_CHARS}–${MAX_CHARS}`,
-  );
+// The gate's bounds, from the bounty rules: 1 to 130 characters.
+const SHORTEST = 1;
+const LONGEST = 130;
+
+function checkGate(text: string): void {
+  const length = [...text].length;
+  if (text.trim() === "") {
+    throw new Error("review is blank, the gate needs real text");
+  }
+  if (length < SHORTEST || length > LONGEST) {
+    throw new Error(
+      `review runs ${length} characters, the gate allows ${SHORTEST} to ${LONGEST}`,
+    );
+  }
 }
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
-mkdirSync(out, { recursive: true });
-writeFileSync(`${out}/entry.txt`, REVIEW, "utf8");
-
-// Read back what was written: the file on disk must be exactly the review,
-// so a partial write or encoding slip fails here instead of at the gate.
-if (readFileSync(`${out}/entry.txt`, "utf8") !== REVIEW) {
-  throw new Error("entry.txt on disk does not match the review");
+function deliver(text: string): void {
+  const dest = process.env["MAKEFUN_OUTPUT_DIR"] ?? "/output";
+  mkdirSync(dest, { recursive: true });
+  const target = `${dest}/entry.txt`;
+  writeFileSync(target, text, "utf8");
+  // Read the file back: what sits on disk must be exactly the review,
+  // so a partial write fails here rather than at the gate.
+  const written = readFileSync(target, "utf8");
+  if (written !== text) {
+    throw new Error("entry.txt came back different from the review");
+  }
+  // Say what landed, so a local run shows the gate numbers at a glance.
+  const words = text.split(/\s+/).length;
+  console.log(`wrote ${target} (${[...text].length} chars, ${words} words)`);
 }
+
+checkGate(REVIEW_TEXT);
+deliver(REVIEW_TEXT);
