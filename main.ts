@@ -1,59 +1,53 @@
-// A house cat files its complaint about the home office.
+// One-Star Review, Written by the Cat.
 //
-// The bounty asks for a single one-star review, about twenty words long,
-// written as the cat would write it, aimed at its owner's work-from-home
-// setup. This program has one job: place that review in /output/entry.txt
-// (or in $MAKEFUN_OUTPUT_DIR/entry.txt on a local run) and refuse to
-// write anything the bounty gate would throw out — the file must hold
-// between 1 and 130 characters of real text.
+// The bounty wants one short one-star review, about twenty words, in the
+// voice of a house cat grumbling about its owner's work-from-home setup.
+// This program does exactly one thing: it writes that review to
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt on a local run) and
+// refuses to write anything the gate would reject — the file must hold
+// 1 to 130 characters of real, non-blank UTF-8 text.
 //
-// How the joke works, beat by beat: the human confiscates the sunniest
-// chair in the house to make room for a standing desk; later, halfway
-// through a video call, his own backside hammers nonsense into the
-// keyboard; the cat gets blamed for a typo it never typed. The last line
-// flips who owes whom — the cat is not asking for an apology, it is
-// invoicing the human for the chair, and the only currency it accepts
-// is rent.
+// The joke, beat by beat: the human's second monitor has colonised the
+// cat's sunspot, the human then spends all day talking to that monitor
+// (video calls), and — the punchline — still hasn't grasped that the
+// keyboard is the cat's bed, not his office. One grievance, one room,
+// one verdict: the office took the cat's spots.
 //
 // Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const REVIEW_TEXT =
-  "One star. He took my sunny chair for a standing desk, then blamed me " +
-  "when his own butt typed 'asdf' mid-call. I want rent.";
+// The review: 118 characters, 24 words, one line.
+const REVIEW =
+  "One star. He put a second monitor in my sunspot, talks to it all day, " +
+  "and still hasn't learned the keyboard is my bed.";
 
-// The gate's bounds, from the bounty rules: 1 to 130 characters.
-const SHORTEST = 1;
-const LONGEST = 130;
+const MIN_CHARS = 1;
+const MAX_CHARS = 130;
 
-function checkGate(text: string): void {
-  const length = [...text].length;
-  if (text.trim() === "") {
-    throw new Error("review is blank, the gate needs real text");
-  }
-  if (length < SHORTEST || length > LONGEST) {
-    throw new Error(
-      `review runs ${length} characters, the gate allows ${SHORTEST} to ${LONGEST}`,
-    );
-  }
+const charCount = [...REVIEW].length;
+if (REVIEW.trim().length === 0) {
+  throw new Error("review is blank, the gate needs real text");
+}
+if (charCount < MIN_CHARS || charCount > MAX_CHARS) {
+  throw new Error(
+    `review is ${charCount} characters, the gate allows ${MIN_CHARS}-${MAX_CHARS}`,
+  );
+}
+if (/[\r\n]/.test(REVIEW)) {
+  throw new Error("review must be a single line");
 }
 
-function deliver(text: string): void {
-  const dest = process.env["MAKEFUN_OUTPUT_DIR"] ?? "/output";
-  mkdirSync(dest, { recursive: true });
-  const target = `${dest}/entry.txt`;
-  writeFileSync(target, text, "utf8");
-  // Read the file back: what sits on disk must be exactly the review,
-  // so a partial write fails here rather than at the gate.
-  const written = readFileSync(target, "utf8");
-  if (written !== text) {
-    throw new Error("entry.txt came back different from the review");
-  }
-  // Say what landed, so a local run shows the gate numbers at a glance.
-  const words = text.split(/\s+/).length;
-  console.log(`wrote ${target} (${[...text].length} chars, ${words} words)`);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const outFile = `${outDir}/entry.txt`;
+writeFileSync(outFile, REVIEW, "utf8");
+
+// Read it back: the bytes on disk must be exactly the review, so a
+// partial write fails here instead of at the gate.
+if (readFileSync(outFile, "utf8") !== REVIEW) {
+  throw new Error("entry.txt on disk does not match the review");
 }
 
-checkGate(REVIEW_TEXT);
-deliver(REVIEW_TEXT);
+const wordCount = REVIEW.split(/\s+/).length;
+console.log(`wrote ${outFile} (${charCount} chars, ${wordCount} words)`);
