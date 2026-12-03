@@ -17,9 +17,9 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// The review: 118 characters, 24 words, one line.
+// The review: 121 characters, 24 words, one line.
 const REVIEW =
-  "One star. He put a second monitor in my sunspot, talks to it all day, " +
+  "One star. He stole my sunspot for a second monitor, talks to it all day, " +
   "and still hasn't learned the keyboard is my bed.";
 
 const MIN_CHARS = 1;

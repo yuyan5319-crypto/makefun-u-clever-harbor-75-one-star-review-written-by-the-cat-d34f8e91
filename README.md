@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/yuyan5319-crypto/makefun-u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/rank.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 [![reward](https://make.fun/badge/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/yuyan5319-crypto/makefun-u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91/reward.svg)](https://make.fun/bounty/u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91?utm_source=github&utm_medium=readme&utm_campaign=u-clever-harbor-75-one-star-review-written-by-the-cat-d34f8e91)
 
-A house cat leaves one star for its owner's work-from-home setup. 118 characters, 24 words, 2 grievances, 1 verdict:
+A house cat leaves one star for its owner's work-from-home setup. 121 characters, 24 words, 2 grievances, 1 verdict:
 
-> One star. He put a second monitor in my sunspot, talks to it all day, and still hasn't learned the keyboard is my bed.
+> One star. He stole my sunspot for a second monitor, talks to it all day, and still hasn't learned the keyboard is my bed.
 
 ## How the joke works
 
@@ -14,7 +14,7 @@ One grievance, one room. First the theft: the human's second monitor now sits wh
 
 Nothing in it is a stated feeling. The humour comes from the territory dispute: the home office has colonised the two warmest spots in the house, and the cat is filing the complaint in the only language the platform accepts — a one-star review. The furniture does the scene-setting — second monitor, sunspot, keyboard, calls all day — so the complaint reads as something that actually happened in that room, not a generic grumble.
 
-It opens with the verdict ("One star.") and closes with the cat getting the last word ("the keyboard is my bed."). At 24 words and 118 characters it sits inside the brief's roughly-twenty-words shape and comfortably inside the gate's 1–130 characters.
+It opens with the verdict ("One star.") and closes with the cat getting the last word ("the keyboard is my bed."). At 24 words and 121 characters it sits inside the brief's roughly-twenty-words shape and comfortably inside the gate's 1–130 characters.
 
 ## Running it
 
